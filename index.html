@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bites — Gelato & Dessert Artisan</title>
+<meta name="description" content="Sweet Bites — gelato dan dessert artisan dengan bahan segar dan rasa pastel yang bikin senyum. Pesan sekarang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F2;
+    --pink:#F7D2E1;
+    --pink-deep:#F0AECB;
+    --blue:#C9E7F6;
+    --blue-deep:#A8D6EE;
+    --mint:#D6F0E1;
+    --lavender:#E7DBF2;
+    --peach:#FFDCC0;
+    --peach-deep:#FFC79A;
+    --plum:#4E3A4A;
+    --plum-soft:#8B7086;
+    --white:#FFFFFF;
+    --shadow: 0 20px 45px -20px rgba(78,58,74,0.25);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Quicksand', sans-serif;
+    color:var(--plum);
+    background:var(--cream);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--pink-deep);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:20px;
+    height:2px;
+    background:var(--pink-deep);
+    border-radius:2px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 30px;
+    border-radius:999px;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:0.98rem;
+    cursor:pointer;
+    border:none;
+    transition:transform .25s ease, box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-3px); }
+  .btn-primary{
+    background:var(--plum);
+    color:var(--cream);
+    box-shadow:0 14px 30px -12px rgba(78,58,74,0.55);
+  }
+  .btn-primary:hover{ box-shadow:0 18px 36px -12px rgba(78,58,74,0.65); }
+  .btn-outline{
+    background:transparent;
+    border:2px solid var(--plum);
+    color:var(--plum);
+  }
+  .btn-outline:hover{ background:var(--plum); color:var(--cream); }
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:18px 0;
+    transition:padding .3s ease;
+  }
+  header.scrolled{ padding:10px 0; }
+  .nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:999px;
+    padding:10px 12px 10px 22px;
+    box-shadow:0 16px 40px -20px rgba(78,58,74,0.35);
+    transition:padding .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled .nav-wrap{
+    padding:7px 10px 7px 18px;
+    box-shadow:0 12px 28px -18px rgba(78,58,74,0.4);
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--plum);
+    flex-shrink:0;
+  }
+  .logo-mark{
+    width:36px; height:36px;
+    display:block;
+    transition:transform .35s ease;
+  }
+  .logo:hover .logo-mark{ transform:rotate(-12deg) scale(1.08); }
+  nav ul{ display:flex; gap:4px; align-items:center; }
+  nav a{
+    font-weight:700;
+    font-size:0.92rem;
+    color:var(--plum);
+    position:relative;
+  }
+  nav a:not(.btn){
+    padding:9px 16px;
+    border-radius:999px;
+    transition:background .25s ease, color .25s ease, transform .25s ease;
+  }
+  nav li:nth-child(1) a:not(.btn):hover{ background:var(--pink); }
+  nav li:nth-child(2) a:not(.btn):hover{ background:var(--blue); }
+  nav li:nth-child(3) a:not(.btn):hover{ background:var(--mint); }
+  nav li:nth-child(4) a:not(.btn):hover{ background:var(--lavender); }
+  nav a:not(.btn):hover{ transform:translateY(-1px); }
+  .nav-links{ display:flex; align-items:center; }
+  .nav-links ul{ display:flex; gap:4px; align-items:center; }
+  .nav-links .btn-primary{ padding:11px 24px; font-size:0.9rem; margin-left:10px; }
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:var(--pink);
+    border:none;
+    border-radius:50%;
+    width:42px; height:42px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    padding:6px;
+    flex-shrink:0;
+  }
+  .menu-toggle span{
+    width:18px; height:2.5px;
+    background:var(--plum);
+    border-radius:2px;
+    transition:.3s;
+  }
+  .menu-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2){ opacity:0; }
+  .menu-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+
+  /* ===== DRIP DIVIDER ===== */
+  .drip{
+    display:block;
+    width:100%;
+    height:60px;
+    margin-bottom:-2px;
+  }
+  .drip svg{ width:100%; height:100%; display:block; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:170px 0 0;
+    background:linear-gradient(180deg, #FFF8F2 0%, var(--pink) 100%);
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    align-items:center;
+    gap:40px;
+    padding-bottom:90px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    color:var(--plum);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--pink-deep);
+  }
+  .hero p.lead{
+    font-size:1.1rem;
+    color:var(--plum-soft);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .hero-art{
+    position:relative;
+    height:440px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .cone{
+    width:0; height:0;
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-top:190px solid #F3D9B8;
+    position:relative;
+    filter:drop-shadow(0 18px 20px rgba(78,58,74,0.2));
+  }
+  .cone::before{
+    content:"";
+    position:absolute;
+    top:-190px; left:-70px;
+    width:140px; height:190px;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 10px, rgba(78,58,74,0.08) 10px 12px),
+      repeating-linear-gradient(65deg, transparent 0 10px, rgba(78,58,74,0.08) 10px 12px);
+    clip-path:polygon(50% 100%, 0 0, 100% 0);
+  }
+  .scoop{
+    position:absolute;
+    border-radius:50%;
+    box-shadow:inset -8px -10px 18px rgba(78,58,74,0.18), var(--shadow);
+  }
+  .scoop-1{
+    width:170px; height:150px;
+    background:radial-gradient(circle at 35% 30%, #ffffff, var(--blue-deep) 75%);
+    bottom:150px; left:50%; transform:translateX(-50%);
+    z-index:3;
+  }
+  .scoop-2{
+    width:150px; height:130px;
+    background:radial-gradient(circle at 35% 30%, #ffffff, var(--pink-deep) 75%);
+    bottom:250px; left:50%; transform:translateX(-58%);
+    z-index:2;
+  }
+  .scoop-3{
+    width:140px; height:120px;
+    background:radial-gradient(circle at 35% 30%, #ffffff, #C9B7E8 75%);
+    bottom:250px; left:50%; transform:translateX(-38%);
+    z-index:1;
+  }
+  .sprinkle{
+    position:absolute;
+    border-radius:3px;
+  }
+  .float-badge{
+    position:absolute;
+    background:var(--white);
+    padding:12px 18px;
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:0.95rem;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    animation:float 4.5s ease-in-out infinite;
+  }
+  .badge-1{ top:60px; right:0; }
+  .badge-2{ bottom:80px; left:-10px; animation-delay:1.5s; }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{ position:relative; padding:100px 0; }
+  .section-head{
+    max-width:620px;
+    margin:0 auto 60px;
+    text-align:center;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+    color:var(--plum);
+  }
+  .section-head p{
+    color:var(--plum-soft);
+    margin-top:14px;
+    font-size:1.05rem;
+  }
+
+  /* ===== MENU ===== */
+  .menu-section{ background:var(--blue); }
+  .flavor-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:28px;
+  }
+  .flavor-card{
+    background:var(--white);
+    border-radius:26px;
+    padding:34px 22px 28px;
+    text-align:center;
+    box-shadow:0 16px 34px -18px rgba(78,58,74,0.28);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .flavor-card:hover{
+    transform:translateY(-10px) rotate(-1deg);
+    box-shadow:0 24px 40px -16px rgba(78,58,74,0.35);
+  }
+  .flavor-scoop{
+    width:82px; height:82px;
+    border-radius:50%;
+    margin:0 auto 18px;
+    box-shadow:inset -6px -8px 14px rgba(78,58,74,0.18);
+  }
+  .flavor-card h3{
+    font-size:1.15rem;
+    margin-bottom:8px;
+  }
+  .flavor-card p{
+    font-size:0.9rem;
+    color:var(--plum-soft);
+    margin-bottom:14px;
+    min-height:44px;
+  }
+  .flavor-price{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    color:var(--pink-deep);
+    font-size:1rem;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-section{ background:var(--cream); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .about-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--pink), var(--lavender), var(--blue), var(--mint), var(--pink));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .about-visual-inner{
+    width:100%; height:100%;
+    background:var(--cream);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    text-align:center;
+    color:var(--plum);
+    padding:30px;
+    line-height:1.2;
+  }
+  .about-text h2{ margin-bottom:20px; font-size:clamp(1.9rem,3.2vw,2.5rem); }
+  .about-text p{ color:var(--plum-soft); margin-bottom:18px; }
+  .about-badges{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:28px;
+  }
+  .about-badge{
+    background:var(--white);
+    padding:14px 20px;
+    border-radius:16px;
+    font-weight:700;
+    font-size:0.9rem;
+    box-shadow:0 10px 24px -14px rgba(78,58,74,0.3);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+
+  /* ===== GALLERY ===== */
+  .gallery-section{ background:var(--lavender); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:150px;
+    gap:20px;
+  }
+  .gallery-item{
+    border-radius:24px;
+    display:block;
+    position:relative;
+    overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(78,58,74,0.05);
+    transition:transform .3s ease;
+  }
+  .gallery-item:hover{ transform:scale(1.04) rotate(-1deg); }
+  .gallery-item.tall{ grid-row:span 2; }
+  .gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .4s ease;
+  }
+  .gallery-item:hover img{ transform:scale(1.08); }
+
+  /* ===== INSTAGRAM FEED ===== */
+  .instagram-section{ background:var(--cream); }
+  .ig-handle{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--white);
+    padding:10px 20px 10px 10px;
+    border-radius:999px;
+    box-shadow:0 10px 24px -14px rgba(78,58,74,0.3);
+    margin:0 auto 44px;
+    font-weight:700;
+  }
+  .ig-handle-wrap{ text-align:center; }
+  .ig-avatar{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:conic-gradient(from 200deg, var(--pink), var(--lavender), var(--blue), var(--mint), var(--pink));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ig-avatar span{
+    width:30px; height:30px;
+    border-radius:50%;
+    background:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  .ig-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:6px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 45px -20px rgba(78,58,74,0.3);
+  }
+  .ig-post{
+    position:relative;
+    aspect-ratio:1/1;
+    display:block;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .ig-post-inner{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:2.6rem;
+    transition:transform .4s ease;
+  }
+  .ig-post:hover .ig-post-inner{ transform:scale(1.08); }
+  .ig-overlay{
+    position:absolute; inset:0;
+    background:rgba(78,58,74,0.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+    opacity:0;
+    transition:opacity .3s ease;
+    color:var(--cream);
+    font-weight:700;
+    font-size:0.95rem;
+  }
+  .ig-post:hover .ig-overlay{ opacity:1; }
+  .ig-follow-wrap{ text-align:center; margin-top:38px; }
+
+  /* ===== LOCATION ===== */
+  .location-section{ background:var(--mint); }
+  .location-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .info-list{ margin-top:26px; display:flex; flex-direction:column; gap:18px; }
+  .info-item{ display:flex; gap:16px; align-items:flex-start; }
+  .info-icon{
+    width:46px; height:46px;
+    border-radius:50%;
+    background:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    flex-shrink:0;
+    box-shadow:0 8px 18px -10px rgba(78,58,74,0.3);
+  }
+  .info-item h4{ font-size:1rem; margin-bottom:4px; }
+  .info-item p{ color:var(--plum-soft); font-size:0.92rem; }
+  .map-frame{
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    height:380px;
+    border:8px solid var(--white);
+  }
+  .map-frame iframe{ width:100%; height:100%; border:0; }
+
+  /* ===== CTA STRIP ===== */
+  .cta-strip{
+    background:var(--plum);
+    color:var(--cream);
+    text-align:center;
+    padding:80px 0;
+  }
+  .cta-strip h2{ color:var(--cream); font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:16px; }
+  .cta-strip p{ color:#D9C7D2; margin-bottom:32px; max-width:480px; margin-left:auto; margin-right:auto; }
+  .cta-strip .btn-primary{ background:var(--peach); color:var(--plum); }
+
+  /* ===== FOOTER ===== */
+  footer{ background:#3E2E3B; color:#D9C7D2; padding:60px 0 26px; }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem; color:var(--cream);
+    margin-bottom:14px;
+  }
+  footer h4{ color:var(--cream); font-family:'Quicksand',sans-serif; font-size:0.95rem; margin-bottom:16px; letter-spacing:0.04em; }
+  footer ul li{ margin-bottom:10px; font-size:0.9rem; }
+  footer ul li a:hover{ color:var(--pink); }
+  .socials{ display:flex; gap:12px; margin-top:16px; }
+  .social-btn{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+    transition:background .25s ease;
+  }
+  .social-btn:hover{ background:var(--pink-deep); }
+  .bottom-bar{
+    padding-top:24px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.82rem;
+    color:#B39EAD;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .hero-inner{ grid-template-columns:1fr; text-align:center; }
+    .hero p.lead{ margin-left:auto; margin-right:auto; }
+    .hero-ctas{ justify-content:center; }
+    .hero-art{ height:360px; margin-top:20px; }
+    .flavor-grid{ grid-template-columns:repeat(2,1fr); }
+    .about-grid, .location-grid{ grid-template-columns:1fr; }
+    .about-visual{ max-width:320px; margin:0 auto; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .ig-grid{ grid-template-columns:repeat(3, 1fr); gap:4px; }
+    .ig-post-inner{ font-size:1.8rem; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .nav-links{
+      position:fixed;
+      top:84px; left:20px; right:20px;
+      background:var(--white);
+      border-radius:28px;
+      flex-direction:column;
+      padding:20px;
+      box-shadow:0 24px 45px -20px rgba(78,58,74,0.4);
+      transform:translateY(-20px) scale(0.98);
+      opacity:0;
+      pointer-events:none;
+      transition:transform .3s ease, opacity .3s ease;
+      z-index:90;
+    }
+    .nav-links.open{ transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+    .nav-links ul{ flex-direction:column; align-items:stretch; width:100%; gap:6px; }
+    .nav-links ul li{ width:100%; }
+    .nav-links ul li a:not(.btn){
+      display:block;
+      width:100%;
+      padding:13px 18px;
+      font-size:1rem;
+    }
+    .nav-links .btn-primary{
+      margin:10px 0 0;
+      width:100%;
+      padding:14px 24px;
+    }
+    .menu-toggle{ display:flex; }
+  }
+  @media (max-width:560px){
+    .flavor-grid{ grid-template-columns:1fr 1fr; }
+    .gallery-grid{ grid-template-columns:1fr 1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .about-visual-inner{ font-size:1.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  :focus-visible{
+    outline:3px solid var(--pink-deep);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="16" cy="18" r="12" fill="var(--blue-deep)"/>
+        <circle cx="26" cy="21" r="10" fill="var(--pink-deep)"/>
+        <circle cx="12" cy="13" r="3" fill="#ffffff" opacity="0.65"/>
+        <circle cx="22" cy="16" r="2.3" fill="#ffffff" opacity="0.65"/>
+      </svg>
+      Sweet Bites
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#cerita">Cerita Kami</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#lokasi">Lokasi</a></li>
+        <li><a href="#pesan" class="btn btn-primary">🍨 Pesan Sekarang</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="eyebrow">Gelato &amp; Dessert Artisan</div>
+        <h1>Kelezatan yang <em>Meleleh</em><br>di Hati</h1>
+        <p class="lead">Sweet Bites membuat gelato dan dessert segar setiap hari dari bahan pilihan, tanpa pengawet. Warna-warni pastelnya bikin kamu senyum sebelum sendok pertama.</p>
+        <div class="hero-ctas">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="#pesan" class="btn btn-outline">Pesan via WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="float-badge badge-1">🍓 Rasa Baru Tiap Minggu</div>
+        <div class="float-badge badge-2">100% Bahan Alami</div>
+        <div class="scoop scoop-3"></div>
+        <div class="scoop scoop-2"></div>
+        <div class="scoop scoop-1"></div>
+        <div class="cone"></div>
+      </div>
+    </div>
+    <div class="drip">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#C9E7F6" d="M0,0 C10,0 20,60 60,60 C100,60 110,0 120,0 C130,0 140,60 180,60 C220,60 230,0 240,0 C250,0 260,60 300,60 C340,60 350,0 360,0 C370,0 380,60 420,60 C460,60 470,0 480,0 C490,0 500,60 540,60 C580,60 590,0 600,0 C610,0 620,60 660,60 C700,60 710,0 720,0 C730,0 740,60 780,60 C820,60 830,0 840,0 C850,0 860,60 900,60 C940,60 950,0 960,0 C970,0 980,60 1020,60 C1060,60 1070,0 1080,0 C1090,0 1100,60 1140,60 C1180,60 1190,0 1200,0 C1210,0 1220,60 1260,60 C1300,60 1310,0 1320,0 C1330,0 1340,60 1380,60 C1420,60 1430,0 1440,0 L1440,100 L0,100 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Rasa Favorit</div>
+        <h2>Pilihan Gelato &amp; Dessert</h2>
+        <p>Dibuat segar setiap pagi dalam batch kecil, supaya rasanya selalu maksimal.</p>
+      </div>
+      <div class="flavor-grid">
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, var(--pink-deep) 75%);"></div>
+          <h3>Strawberry Bliss</h3>
+          <p>Gelato stroberi segar dengan potongan buah asli.</p>
+          <div class="flavor-price">Rp 28.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, var(--blue-deep) 75%);"></div>
+          <h3>Blueberry Cloud</h3>
+          <p>Lembut, creamy, dengan swirl blueberry alami.</p>
+          <div class="flavor-price">Rp 30.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, #B7DDBE 75%);"></div>
+          <h3>Matcha Dream</h3>
+          <p>Matcha Jepang otentik, sedikit pahit yang pas.</p>
+          <div class="flavor-price">Rp 32.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, var(--peach-deep) 75%);"></div>
+          <h3>Mango Tango</h3>
+          <p>Manis segar mangga tropis, ceria dan cerah.</p>
+          <div class="flavor-price">Rp 28.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, #C9B7E8 75%);"></div>
+          <h3>Lavender Honey</h3>
+          <p>Perpaduan lembut lavender dan madu asli.</p>
+          <div class="flavor-price">Rp 33.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, #C7A98D 75%);"></div>
+          <h3>Choco Velvet</h3>
+          <p>Cokelat Belgia pekat, creamy tanpa berlebihan manis.</p>
+          <div class="flavor-price">Rp 30.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, #F3E3C2 75%);"></div>
+          <h3>Vanilla Bean</h3>
+          <p>Klasik yang selalu benar, dengan biji vanili asli.</p>
+          <div class="flavor-price">Rp 26.000</div>
+        </div>
+        <div class="flavor-card reveal">
+          <div class="flavor-scoop" style="background:radial-gradient(circle at 35% 30%, #fff, #E8B594 75%);"></div>
+          <h3>Salted Caramel</h3>
+          <p>Manis gurih, dengan taburan caramel crunch.</p>
+          <div class="flavor-price">Rp 31.000</div>
+        </div>
+      </div>
+    </div>
+    <div class="drip">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFF8F2" d="M0,0 C10,0 20,60 60,60 C100,60 110,0 120,0 C130,0 140,60 180,60 C220,60 230,0 240,0 C250,0 260,60 300,60 C340,60 350,0 360,0 C370,0 380,60 420,60 C460,60 470,0 480,0 C490,0 500,60 540,60 C580,60 590,0 600,0 C610,0 620,60 660,60 C700,60 710,0 720,0 C730,0 740,60 780,60 C820,60 830,0 840,0 C850,0 860,60 900,60 C940,60 950,0 960,0 C970,0 980,60 1020,60 C1060,60 1070,0 1080,0 C1090,0 1100,60 1140,60 C1180,60 1190,0 1200,0 C1210,0 1220,60 1260,60 C1300,60 1310,0 1320,0 C1330,0 1340,60 1380,60 C1420,60 1430,0 1440,0 L1440,100 L0,100 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="cerita">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">Sejak<br>2026</div>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">Cerita Kami</div>
+        <h2>Dari Dapur Kecil, untuk Senyum yang Lebih Besar</h2>
+        <p>Sweet Bites lahir dari dapur rumahan yang iseng bikin gelato untuk keluarga. Ternyata rasanya kebablasan enak, dan sekarang kami membuatnya untuk kamu, setiap hari, dalam jumlah kecil supaya kesegarannya terjaga.</p>
+        <p>Kami memilih buah dan susu segar, tanpa pewarna buatan, warna pastel yang kamu lihat murni datang dari bahan aslinya.</p>
+        <div class="about-badges">
+          <div class="about-badge"><span class="dot" style="background:var(--pink-deep);"></span>Tanpa Pengawet</div>
+          <div class="about-badge"><span class="dot" style="background:var(--blue-deep);"></span>Dibuat Segar Harian</div>
+          <div class="about-badge"><span class="dot" style="background:#C9B7E8;"></span>Bahan Lokal Pilihan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="galeri">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Galeri</div>
+        <h2>Momen Manis di Sweet Bites</h2>
+        <p>Sepotong keceriaan dari setiap cup dan cone yang kami sajikan.</p>
+      </div>
+      <div class="gallery-grid">
+
+        <div class="gallery-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&h=1000&q=80" alt="Es krim stroberi lembut di atas cone" loading="lazy">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=800&h=800&q=80" alt="Aneka gelato warna pastel" loading="lazy">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1599785209796-786432b228bc?auto=format&fit=crop&w=800&h=800&q=80" alt="Cupcake dengan frosting pink" loading="lazy">
+        </div>
+
+        <div class="gallery-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1570727624862-3008fe67a6be?auto=format&fit=crop&w=800&h=1000&q=80" alt="Donat bertabur sprinkle warna-warni" loading="lazy">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&h=800&q=80" alt="Cupcake dengan icing pastel mint" loading="lazy">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1626094309830-abbb0c99da4a?auto=format&fit=crop&w=800&h=800&q=80" alt="Donat dengan icing pink lembut" loading="lazy">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM FEED -->
+  <section class="instagram-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Ikuti Kami</div>
+        <h2>Sweet Bites di Instagram</h2>
+        <p>Update rasa baru, promo, dan momen manis lainnya, langsung dari feed kami.</p>
+      </div>
+
+      <div class="ig-handle-wrap reveal">
+        <a href="" target="_blank" rel="noopener" class="ig-handle">
+          <span class="ig-avatar"><span>🍨</span></span>
+          @sweetbites.id
+        </a>
+      </div>
+
+      <div class="ig-grid reveal">
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, var(--pink-deep) 75%);">🍓</div>
+          <div class="ig-overlay"><span>❤ 214</span><span>💬 12</span></div>
+        </a>
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, var(--blue-deep) 75%);">🍧</div>
+          <div class="ig-overlay"><span>❤ 189</span><span>💬 8</span></div>
+        </a>
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, #B7DDBE 75%);">🍵</div>
+          <div class="ig-overlay"><span>❤ 302</span><span>💬 21</span></div>
+        </a>
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, var(--peach-deep) 75%);">🥭</div>
+          <div class="ig-overlay"><span>❤ 176</span><span>💬 9</span></div>
+        </a>
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, #C9B7E8 75%);">💜</div>
+          <div class="ig-overlay"><span>❤ 241</span><span>💬 15</span></div>
+        </a>
+        <a href="" target="_blank" rel="noopener" class="ig-post">
+          <div class="ig-post-inner" style="background:radial-gradient(circle at 35% 30%, #fff, #C7A98D 75%);">🍫</div>
+          <div class="ig-overlay"><span>❤ 268</span><span>💬 18</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section" id="lokasi">
+    <div class="container location-grid">
+      <div class="reveal">
+        <div class="eyebrow">Kunjungi Kami</div>
+        <h2>Lokasi &amp; Jam Buka</h2>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Alamat</h4>
+              <p>Jl.Piranha atas no 1000 </p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕒</div>
+            <div>
+              <h4>Jam Operasional</h4>
+              <p>Setiap hari, 10.00 – 21.00 WIB</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Kontak</h4>
+              <p>WhatsApp: 0812-0000-0000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-strip" id="pesan">
+    <div class="container">
+      <h2>Lagi Pengin yang Manis-Manis?</h2>
+      <p>Pesan gelato dan dessert favoritmu sekarang, kami antar segar sampai depan pintu.</p>
+      <a href="https://wa.me/628120000000" target="_blank" rel="noopener" class="btn btn-primary">Chat via WhatsApp</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="16" cy="18" r="12" fill="var(--blue-deep)"/>
+            <circle cx="26" cy="21" r="10" fill="var(--pink-deep)"/>
+            <circle cx="12" cy="13" r="3" fill="#ffffff" opacity="0.65"/>
+            <circle cx="22" cy="16" r="2.3" fill="#ffffff" opacity="0.65"/>
+          </svg>
+          Sweet Bites
+        </div>
+        <p style="font-size:0.9rem; max-width:280px; color:#C7B4C3;">Gelato dan dessert artisan, dibuat segar dengan bahan pilihan setiap hari.</p>
+        <div class="socials">
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          <a href="https://wa.me/628120000000" class="social-btn" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Jelajahi</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#cerita">Cerita Kami</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>hello@sweetbites.id</li>
+          <li>0812-0000-0000</li>
+          <li>MALANG</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© 2026 Sweet Bites. Semua hak dilindungi.</span>
+      <span>Dibuat dengan 🍦 dan cinta.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header shrink
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
